@@ -1,0 +1,114 @@
+using System;
+
+class No
+{   //Estrutura No
+    public string Texto;
+    public No Sim;
+    public No Nao;
+
+    //Construtor No
+    public No(string texto)
+    {
+        Texto = texto;
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        // Respostas
+        No preto = new No("Monster Preto");
+        No laranja = new No("Monster Laranja");
+        No roxo = new No("Monster Roxo");
+        No branco = new No("Monster Branco");
+        No azul = new No("Monster Azul");
+
+        // Perguntas
+        No zeroAcucar = new No("É zero açúcar?");
+        zeroAcucar.Sim = branco;
+        zeroAcucar.Nao = azul;
+
+        No claro = new No("É claro?");
+        claro.Sim = zeroAcucar;
+        claro.Nao = roxo;
+
+        No doce = new No("É sabor doce?");
+        doce.Sim = claro;
+        doce.Nao = preto;
+
+        No citrico = new No("É sabor cítrico?");
+        citrico.Sim = laranja;
+        citrico.Nao = doce;
+    
+        // Game loop
+        
+       
+        Menu(citrico);
+        
+        
+       
+    }
+
+    static void Jogar(No no)
+    {   
+        // Verifica se é folha
+        if (no.Sim == null && no.Nao == null)
+        {
+            Console.WriteLine("\nSeu energético é: " + no.Texto);
+            return;
+        }
+
+        Console.WriteLine(no.Texto + " (s/n)");
+        string resposta = Console.ReadLine().ToLower();
+
+        if (resposta == "s")
+            Jogar(no.Sim);
+        else if(resposta == "n")
+            Jogar(no.Nao);
+        else
+            Console.WriteLine("Resposta indefinida e/ou incompativel com as opcoes.");
+            Console.ReadLine();
+    }
+    static void Menu(No no){
+        string opcao;
+        string menuTitulo =@"      _  ___   ____  ___    ____  _____      _    ____ _____     _____ _   _ _   _    _    ____    _    ___  
+     | |/ _ \ / ___|/ _ \  |  _ \| ____|    / \  |  _ \_ _\ \   / /_ _| \ | | | | |  / \  / ___|  / \  / _ \ 
+  _  | | | | | |  _| | | | | | | |  _|     / _ \ | | | | | \ \ / / | ||  \| | |_| | / _ \| |     / _ \| | | |
+ | |_| | |_| | |_| | |_| | | |_| | |___   / ___ \| |_| | |  \ V /  | || |\  |  _  |/ ___ \ |___ / ___ \ |_| |
+  \___/ \___/ \____|\___/  |____/|_____| /_/   \_\____/___|  \_/  |___|_| \_|_| |_/_/   \_\____/_/   \_\___/ 
+                                                                                            )_)    ";
+        do{
+        Console.Clear();
+        Console.WriteLine(menuTitulo);
+        
+        Console.WriteLine("Pressione a opcao desejada:"); 
+        Console.WriteLine("( 1 ) - Iniciar Adivinhacao"); 
+        Console.WriteLine("( 2 ) - Encerrar Sessao");
+        
+        opcao = Console.ReadLine();
+        
+        if (opcao == "1")
+        {
+            Console.WriteLine("\nIniciando o jogo");
+            Console.ReadLine();
+            Console.Clear();
+            Jogar(no);
+        }
+        else if (opcao == "2")
+        {
+            Console.Clear();
+            Console.WriteLine("\nSessao encerrada.");
+            return;
+        }
+        else
+        {
+            Console.WriteLine("\nOpcao indefinida. Pressione ENTER para tentar novamente.");
+            Console.ReadLine();
+            Console.Clear();
+        }
+
+    } while (true);
+
+}
+}
